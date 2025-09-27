@@ -1,4 +1,5 @@
 # pylint: disable=protected-access
+from sqlalchemy import text
 from domain import model
 from adapters import repository
 

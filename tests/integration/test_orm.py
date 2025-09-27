@@ -1,3 +1,4 @@
+from sqlalchemy import text
 from domain import model
 from datetime import date
 

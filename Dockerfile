@@ -11,7 +11,7 @@ WORKDIR /code
 COPY *.py .
 
 # 4. Variables de entorno
-ENV FLASK_APP=flask_app:app \
+ENV FLASK_APP=entrypoints/flask_app:app \
     FLASK_ENV=development \
     PYTHONUNBUFFERED=1
 
