@@ -11,8 +11,8 @@
             },
             "pathMappings": [
                 {
-                    "localRoot": "${workspaceFolder}",
-                    "remoteRoot": "/code"
+                    "localRoot": "${workspaceFolder}/src",
+                    "remoteRoot": "/src"
                 }
             ]
         }
