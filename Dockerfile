@@ -1,10 +1,19 @@
 FROM python:3.9-slim-buster
 
+# 1. Copiamos y preinstalamos dependencias
 COPY requirements.txt /tmp
-RUN pip install -r /tmp/requirements.txt
+RUN pip install --no-cache-dir -r /tmp/requirements.txt
 
-RUN mkdir -p /code
-COPY *.py /code/
+# 2. Creamos carpeta de trabajo
 WORKDIR /code
-ENV FLASK_APP=flask_app.py FLASK_DEBUG=1 PYTHONUNBUFFERED=1
-CMD flask run --host=0.0.0.0 --port=80
+
+# 3. Copiamos todos los archivos .py
+COPY *.py .
+
+# 4. Variables de entorno
+ENV FLASK_APP=flask_app:app \
+    FLASK_ENV=development \
+    PYTHONUNBUFFERED=1
+
+# 5. Comando de ejecución (modo debug explícito)
+CMD ["flask", "run", "--host=0.0.0.0", "--port=80", "--debug"]
