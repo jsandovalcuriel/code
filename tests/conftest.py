@@ -6,7 +6,7 @@ import pytest
 import requests
 from requests.exceptions import ConnectionError
 from sqlalchemy.exc import OperationalError
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, text
 from sqlalchemy.orm import sessionmaker, clear_mappers
 
 from allocation.adapters.orm import metadata, start_mappers

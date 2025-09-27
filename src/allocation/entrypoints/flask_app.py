@@ -7,8 +7,23 @@ from allocation.domain import model
 from allocation.adapters import orm
 from allocation.service_layer import services, unit_of_work
 
+import debugpy
+import os
+
+# Solo escuchamos en proceso principal (no recarga)
+if os.getenv("WERKZEUG_RUN_MAIN") != "true":
+    try:
+        debugpy.listen(("0.0.0.0", 5678))
+        print("✅ debugpy listening on 5678")
+    except Exception as e:
+        print(f"❌ debugpy failed: {e}")
 app = Flask(__name__)
 orm.start_mappers()
+
+
+@app.route("/")
+def hello():
+    return "Hello World"
 
 
 @app.route("/add_batch", methods=["POST"])
